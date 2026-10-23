@@ -1,0 +1,26 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# Personal files
+resume*.pdf
+data/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Frontend
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+.vercel
+
+# OS
+.DS_Store

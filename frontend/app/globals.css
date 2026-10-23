@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #fafafa;
+  --ink: #0a0a0a;
+  --accent: #6366f1;
+
+  --surface-1: #f7f7f5;
+  --surface-2: #fcfcfb;
+  --text-secondary: #6b6b6b;
+  --text-muted: #9ca3af;
+  --text-success: #16a34a;
+  --bg-accent: #eef2ff;
+  --bg-success: #f0fdf4;
+  --border-strong: #d1d5db;
+  --fill-primary: #6366f1;
+  --border-color: #e5e7eb;
+}
+
+.dark {
+  --bg: #111110;
+  --ink: #ededed;
+  --accent: #818cf8;
+
+  --surface-1: #1a1a1a;
+  --surface-2: #222222;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --text-success: #4ade80;
+  --bg-accent: #1e1b4b;
+  --bg-success: #052e16;
+  --border-strong: #404040;
+  --fill-primary: #818cf8;
+  --border-color: #333333;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+/* Prevent iOS zoom on input focus */
+@supports (-webkit-touch-callout: none) {
+  input, textarea, select {
+    font-size: 16px;
+  }
+}
+
+/* Touch-friendly chip close button */
+.tag-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-left: 2px;
+}

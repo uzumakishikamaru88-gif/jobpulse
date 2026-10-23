@@ -1,0 +1,7 @@
+requests==2.32.3
+python-telegram-bot==21.10
+python-dotenv==1.1.0
+playwright==1.51.0
+playwright-stealth==2.0.3
+sentence-transformers==2.7.0
+pypdf==5.4.0
