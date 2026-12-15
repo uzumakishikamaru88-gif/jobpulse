@@ -1,0 +1,46 @@
+name: Keep-alive & Notify (backup)
+
+# Backup for the cron-job.org jobs, which get auto-disabled after repeated
+# failures. Notify runs 20 min after cron-job.org's call (:30 UTC) in the same
+# UTC hour; jobs already sent are skipped via job_history, so this only
+# delivers what the primary call missed.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+    - cron: "50 * * * *"
+  workflow_dispatch:
+    inputs:
+      notify:
+        description: "Also call /api/notify"
+        type: boolean
+        default: false
+
+env:
+  API_URL: https://job-scraper-bot-07xn.onrender.com
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Ping /health
+        run: curl -fsS --max-time 120 --retry 3 --retry-delay 10 "$API_URL/health"
+
+  notify:
+    if: github.event.schedule == '50 * * * *' || inputs.notify
+    needs: keepalive
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Call /api/notify
+        env:
+          NOTIFY_SECRET: ${{ secrets.NOTIFY_SECRET }}
+        run: |
+          if [ -z "$NOTIFY_SECRET" ]; then
+            echo "::error::NOTIFY_SECRET repo secret is not set"
+            exit 1
+          fi
+          curl -fsS --max-time 600 --get "$API_URL/api/notify" \
+            --data-urlencode "token=$NOTIFY_SECRET"
+          echo
