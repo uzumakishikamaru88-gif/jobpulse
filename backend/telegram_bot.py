@@ -177,9 +177,9 @@ async def process_update(update_data: dict):
     elif lower.startswith("/remove "):
         await _handle_remove(chat_id, config, text[8:].strip())
     elif lower.startswith("/set time"):
-        await _handle_set_time(chat_id, config, text[5:].strip())
+        await _handle_set_time(chat_id, config, text[len("/set time"):].strip())
     elif lower.startswith("/set frequency"):
-        await _handle_set_frequency(chat_id, config, text[6:].strip())
+        await _handle_set_frequency(chat_id, config, text[len("/set frequency"):].strip())
     else:
         await _reply(chat_id, "Unknown command. Send /start to see available commands.")
 
@@ -253,7 +253,7 @@ async def _handle_list_keywords(chat_id: int, config):
     await _reply(chat_id, f"🔑 *Your Keywords*\n\n{kw}\n\n/add keyword <word> · /remove keyword <word>")
 
 
-async def _save_and_reply(chat_id: int, config, reply: str):
+async def _handle_add(chat_id: int, config, raw: str):
     parts = raw.split(None, 1)
     if len(parts) < 2:
         await _reply(chat_id, "Usage:\n`/add company Amazon`\n`/add keyword python`")
@@ -360,10 +360,10 @@ async def _handle_set_time(chat_id: int, config, raw: str):
     if len(hours) >= 2:
         config.notify_hour_2 = _ist_to_utc(hours[1])
         config.frequency = 2
-        await _save_and_reply(chat_id, config, f"✅ Notifications set to *{hours[0]}:00 AM & {hours[1]}:00 PM IST* (twice/day)")
+        await _save_and_reply(chat_id, config, f"✅ Notifications set to *{hours[0]}:00 & {hours[1]}:00 IST* (twice/day)")
     else:
         config.frequency = 1
-        await _save_and_reply(chat_id, config, f"✅ Notification set to *{hours[0]}:00 AM IST* (once/day)")
+        await _save_and_reply(chat_id, config, f"✅ Notification set to *{hours[0]}:00 IST* (once/day)")
 
 
 async def _handle_set_frequency(chat_id: int, config, raw: str):
